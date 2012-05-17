@@ -26,22 +26,21 @@ Every property from `default.environment.properties` could be overridden in prof
 ## Jagger Profiles
 Currently existing profiles:
 
-local - profile for running Jagger in local mode on developer's machine.
-ci-local - profile for running Jagger in local mode on virtual machine.
-ci-distributed - profile for running Jagger in distributed mode on virtual machines.
-ci-report - profile for running Jagger in report generation mode on virtual machine.
+* **local** - profile for running Jagger in local mode on developer's machine.
+* **ci-local** - profile for running Jagger in local mode on virtual machine.
+* **ci-distributed** - profile for running Jagger in distributed mode on virtual machines.
+* **ci-report** - profile for running Jagger in report generation mode on virtual machine.
+
 Samples of profile choosing for Jagger start:
 
-./start.sh profiles/local/environment.properties
-./start.sh profiles/ci-reporter/environment-reporter.properties
- 
+    ./start.sh profiles/local/environment.properties
+    ./start.sh profiles/ci-reporter/environment-reporter.properties
 
-Local Mode
+### Local Mode
+
 Local mode is a mode within that whole infrastructure is launched in single JVM.
-Local profile location:
 
-JAGGER_HOME/jagger/trunk/distribution/target/jagger-distribution-_&RELEASE_TYPE_-full/jagger-distribution-_&RELEASE_TYPE_/profiles/local
-That directory contains file environment.properties that overrides some properties from default.environment.properties.
+Local profile location is `JAGGER_HOME/profiles/local`. That directory contains file `environment.properties` that overrides some properties from `default.environment.properties`.
 
 chassis.roles=MASTER,KERNEL,RDB_SERVER,HTTP_COORDINATION_SERVER
 chassis.roles setting value specifies what roles should be launched within one JVM.
