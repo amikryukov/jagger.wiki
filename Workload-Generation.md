@@ -56,6 +56,7 @@ Example of workload task that creates workload on [[http://google.com]] server i
 ## Invokers and Scenarios
 Jagger has a flexible configuration of remote services invocation strategy. Invokers and Scenarios are the core concepts to work with.
 
+### Invoker 
 Invoker is responsible for invocation of services on SuT with specified query and endpoint. It encapsulates protocol and transport of remote service execution. Jagger allows to invoke rest, soap and hessian services out of the box.
 
 `com.griddynamics.jagger.invoker.http.HttpInvoker` and `com.griddynamics.jagger.invoker.soap.SOAPInvoker` can be simply used for configuartion but 
@@ -79,14 +80,22 @@ public class SearchProductsInvoker extends HessianInvoker<CatalogService, Produc
 }
 ```
 
-Scenario is responsible for interaction with the SuT. It holds state of communicaion and is not thread safe. ScenarioFactory creates scenario instance for each thread during workload task execution. QueryPoolScenarioFactory is default implementation of ScenarioFactory. It allows to perform workload with multiple queries across several endpoints.
+### Scenario 
+Scenario is responsible for interaction with the SuT. It holds state of communicaion and is not thread safe. 
+
+### ScenarioFactory
+ScenarioFactory creates scenario instance for each thread during workload task execution. 
+
+QueryPoolScenarioFactory is default implementation of ScenarioFactory. It allows to perform workload with multiple queries across several endpoints.
 
 Query pool scenario requires load balancer algorithm to be defined. Two load balancers can be used:
-
-### RoundRobinLoadBalancer:
-Encapsulates round robin algorithm. For input: endpoints [e1, e2] and queries [q1, q2, q3] returns (invoker, query) pairs in following order: (e1, q1), (e2, q2), (e1, q3), (e2, q1), (e1, q2), (e2, q3).
-
-### OneByOneLoadBalancer:
-Schedules queries across endpoints one by one. For input: endpoints [e1, e2] and queries [q1, q2, q3] executes actions in following order: (e1, q1),
+* **RoundRobinLoadBalancer** - Encapsulates round robin algorithm. For input: endpoints [e1, e2] and queries [q1, q2, q3] returns (invoker, query) pairs in following order: (e1, q1), (e2, q2), (e1, q3), (e2, q1), (e1, q2), (e2, q3).
+* **OneByOneLoadBalancer** - Schedules queries across endpoints one by one. For input: endpoints [e1, e2] and queries [q1, q2, q3] executes actions in following order: (e1, q1),
 (e2, q1), (e1, q2), (e2, q2), (e1, q3), (e2, q3).
+
+### Collectors
+Tasks and scenarios in jagger are able to emit events during execution. This events are processed by special objects called Collectors. For workload tasks following collectors are available in with jagger distribution:
+* DurationCollector - Collects duration of the invocation.
+* InformationCollector - Collects number of failures and total invocations count.
+* ValidationCollector - Allows to validate responses using custom validator
 
