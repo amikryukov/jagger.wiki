@@ -55,3 +55,18 @@ mvn -f JAGGER_HOME/trunk/monitoring/agent/pom.xml clean install -e -Prun
 java -classpath "./modules/chassis/*:./modules/diagnostics/*:./lib/*:./configuration/boot/" -Djava.library.path=./lib/native com.griddynamics.jagger.agent.AgentStarter
    ```
 
+## Monitoring task configuration
+
+Monitoring can used as standalone task or as attendant to workload. To run monitoring as a standalone task you have to specify the `MonitoringTask` in a configuration.
+
+```xml 
+    <bean id="monitoring" class="com.griddynamics.jagger.monitoring.MonitoringTask">
+        <property name="name" value="Monitoring" />
+        <property name="terminationStrategy">
+            <bean class="com.griddynamics.jagger.monitoring.TerminateMonitoringByDuration">
+                <property name="seconds" value="180"/>
+            </bean>
+        </property>
+     </bean>
+```
+
