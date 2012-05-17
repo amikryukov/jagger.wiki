@@ -13,7 +13,8 @@ If you are going to customize or extend Jagger beyond standard configuration twe
 ** Checkout code using the following command: <pre>git clone git@github.com:griddynamics/jagger.git</pre>
 
 * Build Jagger
-<pre> cd JAGGER_HOME/
+<pre>
+cd JAGGER_HOME/
 mvn clean install 
 </pre>
 
