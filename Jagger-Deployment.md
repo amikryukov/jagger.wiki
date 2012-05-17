@@ -42,15 +42,13 @@ Local mode is a mode within that whole infrastructure is launched in single JVM.
 
 Local profile location is `JAGGER_HOME/profiles/local`. That directory contains file `environment.properties` that overrides some properties from `default.environment.properties`.
 
-chassis.roles=MASTER,KERNEL,RDB_SERVER,HTTP_COORDINATION_SERVER
-chassis.roles setting value specifies what roles should be launched within one JVM.
-chassis.coordination.bean=memoryCoordinator
-means that no external coordinator will be used for communication between MASTER and KERNEL. Coordinator with in-memory implementation will be used for that mode.
-chassis.log.storage.bean=localFileStorage
-means that information for aggregation will be stored in local FileSystem.
-chassis.log.storage.file.workspace=${chassis.workspace}/storage
-specifies path where information for aggregation should be stored.
-External RDBMS for Storing Test Results
+* chassis.roles setting value specifies what roles should be launched within one JVM. E.g. `chassis.roles=MASTER,KERNEL,RDB_SERVER,HTTP_COORDINATION_SERVER`
+* `chassis.coordination.bean=memoryCoordinator` means that no external coordinator will be used for communication between MASTER and KERNEL. Coordinator with in-memory implementation will be used for that mode.
+* `chassis.log.storage.bean=localFileStorage` means that information for aggregation will be stored in local FileSystem.
+* `chassis.log.storage.file.workspace=${chassis.workspace}/storage` specifies path where information for aggregation should be stored.
+
+### External RDBMS for Storing Test Results
+
 Jagger can store final results in its own embedded database or in external database. The last alternative slightly complicates deployment (you need to deploy and configure standalone RDBMS), but enable you to browse and manage test results at any time using any DB visualization tool.
 
 To make Jagger use external database the next properties should be overridden in profile's environment.properties file:
