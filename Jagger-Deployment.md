@@ -35,7 +35,7 @@ Currently existing profiles:
 Samples of profile choosing for Jagger start:
 
     ./start.sh profiles/local/environment.properties
-    ./start.sh profiles/ci-**REPORTER**/environment-**REPORTER**.properties
+    ./start.sh profiles/ci-reporter/environment-reporter.properties
 
 ### Local Mode
 
