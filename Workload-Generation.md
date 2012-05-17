@@ -8,8 +8,9 @@ One of the tasks shipped with Jagger out of the box is a workload task. Workload
 
 Example of workload task that creates workload on [[http://google.com]] server is listed below:
 
-```ruby
-require 'redcarpet'
-markdown = Redcarpet.new("Hello World!")
-puts markdown.to_html
+```xml
+<xml>
+ <xxx>saddad
+ </xxx>
+</xml>
 ```
