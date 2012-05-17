@@ -43,11 +43,15 @@ Sigar doesn't need any configuration. It analyzes whole localhost resources (irr
    ```
    -Dcom.sun.management.jmxremote.port=9870 -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.authenticate=false
    ```
+1. Monitoring agent could be launched using maven:
 
-Monitoring agent start
-Monitoring agent could be launched using maven:
-
+   ```
 mvn -f JAGGER_HOME/trunk/monitoring/agent/pom.xml clean install -e -Prun
-Or from command line:
+   ```
 
+   Or from command line:
+
+   ```
 java -classpath "./modules/chassis/*:./modules/diagnostics/*:./lib/*:./configuration/boot/" -Djava.library.path=./lib/native com.griddynamics.jagger.agent.AgentStarter
+   ```
+
