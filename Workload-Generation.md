@@ -134,7 +134,7 @@ Workload tasks allows to configure termination strategy. Termination strategy de
     </bean>
     ```
 * Define workload task
-In spring configuration define instance of class `com.griddynamics.jagger.engine.e1.scenario.WorkloadTask`. Define workload clock configuration and termination strategy.
+  In spring configuration define instance of class `com.griddynamics.jagger.engine.e1.scenario.WorkloadTask`. Define workload clock configuration and termination strategy.
     ```xml
     <bean id="searchProducts" class="com.griddynamics.jagger.engine.e1.scenario.WorkloadTask">
         <property name="name" value="search-products"/>
