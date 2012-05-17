@@ -21,4 +21,30 @@ Current implementation uses [Sigar](http://www.hyperic.com/products/sigar) for s
 3. Receives Start command from **COORDINATION_SERVER**.
 4. Processes received through **COORDINATION_SERVER** commands and sends responses.
 5. Receives Stop command from **COORDINATION_SERVER**.
-6. goto 2)
+6. goto 2.
+
+## Monitoring configuration
+Agent(s) will register on **COORDINATION_SERVER** if agent(s) started on *SUT* server.
+To make **MASTER** wait for agent(s) set properties in corresponding `environment.properties`
+
+    chassis.conditions.monitoring.enable=true
+    chassis.conditions.min.agents.count=2
+
+Polling interval (how often **KERNEL** sends commands to monitoring agent) could be configured with property `chassis.monitoring.pollinginterval`. Default value (value defined in `default.environment.properties`) is 100 milliseconds.
+
+## Sigar configuration.
+Sigar doesn't need any configuration. It analyzes whole localhost resources (irrespective how many processes except SUT are launched there).
+
+## JMX monitoring configuration.
+
+1. To enable *SUT* monitoring via *JMX* set `jmx.enabled=true` and add opened port (ports) to `jmx.ports` in `agent.properties` file.
+1. To open *JMX* port during *SUT* start add properties to application server start script:
+        -Dcom.sun.management.jmxremote.port=9870 -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.authenticate=false
+
+Monitoring agent start
+Monitoring agent could be launched using maven:
+
+mvn -f JAGGER_HOME/trunk/monitoring/agent/pom.xml clean install -e -Prun
+Or from command line:
+
+java -classpath "./modules/chassis/*:./modules/diagnostics/*:./lib/*:./configuration/boot/" -Djava.library.path=./lib/native com.griddynamics.jagger.agent.AgentStarter
