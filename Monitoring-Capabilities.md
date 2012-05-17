@@ -69,3 +69,31 @@ Monitoring can used as standalone task or as attendant to workload. To run monit
         </property>
      </bean>
 ```
+
+To use monitoring as an attendant to workload task you have to use `CompositeTask`. Children of composite task will be executed in parallel.
+Here is a sample composite configuration:
+
+```xml
+    <bean id="composite" class="com.griddynamics.jagger.master.CompositeTask">
+        <property name="leading">
+            <bean>
+            ...
+        Some workload configuration
+        ...            
+            </bean>
+        </property>
+ 
+        <property name="attendant">
+            <list>
+                <bean class="com.griddynamics.jagger.monitoring.MonitoringTask">
+                    <property name="name" value="Monitoring"/>
+                    <property name="terminationStrategy">
+                        <bean class="com.griddynamics.jagger.monitoring.InfiniteDuration"/>
+                    </property>
+                     
+                </bean>
+            </list>
+        </property>
+ 
+    </bean>
+```
