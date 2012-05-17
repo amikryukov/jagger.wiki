@@ -114,3 +114,24 @@ Workload tasks allows to configure termination strategy. Termination strategy de
   At kernel side spring configuration file define bean that implements `com.griddynamics.jagger.invoker.Invoker` interface
 * Define scenario factory 
   In spring configuration file define bean that implements `com.griddynamics.jagger.invoker.ScenarioFactory`. `QueryPoolScenarioFactory` can be used.
+    ```xml
+    
+<bean id="searchProductScenario" class="com.griddynamics.jagger.invoker.QueryPoolScenarioFactory">
+ 
+        <property name="loadBalancer">
+            <bean class="com.griddynamics.jagger.invoker.RoundRobinLoadBalancer">
+ 
+                <constructor-arg>
+                    <bean class="com.griddynamics.jagger.demo.macys.SearchProductsQueryPool">
+                    </bean>
+                </constructor-arg>
+                <constructor-arg>
+                    <list>
+                        <value></value>
+                    </list>
+                </constructor-arg>
+            </bean>
+        </property>
+        <property name="invokerClass" ref="com.griddynamics.jagger.demo.macys.SearchProductsInvoker"/>
+    </bean>
+    ```
