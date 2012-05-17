@@ -34,3 +34,30 @@ Output format could be set using properties:
 * Scalability Plots - section contains throughput/thread count, latency/thread count plots.
 * Test Details - contains more detailed plots of throughput/time, latency/time, total sys
 
+## Decision makers
+
+For specifying rules for session comparison and session status treating
+
+    com.griddynamics.jagger.engine.e1.reporting.DefaultSessionComparisonDecisionMaker
+    com.griddynamics.jagger.engine.e1.reporting.DefaultSessionStatusDecisionMaker
+
+could be used. If default strategy and strategy that could be achieved by spring configuration editing
+
+```xml
+    <bean id="sessionComparisonDecisionMaker"
+          class="com.griddynamics.jagger.engine.e1.reporting.DefaultSessionComparisonDecisionMaker">
+        <property name="warningDeviationThreshold"
+                  value="${chassis.engine.e1.reporting.session.comparison.decision.maker.warning.deviation.threshold}"/>
+        <property name="fatalDeviationThreshold"
+                  value="${chassis.engine.e1.reporting.session.comparison.decision.maker.fatal.deviation.threshold}"/>
+        <property name="description"
+                  value="Status is based on throughput. Session status is a status of the worst test."/>
+    </bean>
+ 
+    <bean id="sessionStatusDecisionMaker"
+          class="com.griddynamics.jagger.engine.e1.reporting.DefaultSessionStatusDecisionMaker">
+        <property name="description"
+                  value="Status is based on success rate. Session status is a status of the worst test."/>
+    </bean>
+```
+
