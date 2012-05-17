@@ -20,10 +20,11 @@ It contains properties for managing:
 <li>DBMS settings.</li>
 <li>settings for coordinator server.</li>
 <li>settings for file system storage.</li>
-
+</ul>
 Every property from `default.environment.properties` could be overridden in profile or from a command line during system start.
 
 ## Jagger Profiles
+
 Currently existing profiles:
 
 * **local** - profile for running Jagger in local mode on developer's machine.
