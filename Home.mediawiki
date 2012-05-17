@@ -4,7 +4,20 @@ Jagger is distributed as a zip archive that contains Jagger binaries, configurat
 
 Available distributions:
 
-<b><span style="color:#ff0000">TODO</span></b>
+Set '''text''' color by using 
+<span style="color:#009000">'''<nowiki><span style="color:#009000"></nowiki>'''</span> 
+TEXT
+<span style="color:#009000">'''<nowiki></span></nowiki>'''</span>
+
+Set '''background''' color by using 
+<span style="background:#00FF00"><nowiki><span style="background:#00FF00"></nowiki></span>
+TEXT
+<span style="background:#00FF00"><nowiki></span></nowiki></span>
+
+Set '''both''' by using 
+<span style="color:#FFFFFF; background:#FF69B4"><nowiki><span style="color:#FFFFFF; background:#FF69B4"></nowiki></span>
+TEXT
+<span style="color:#FFFFFF; background:#FF69B4"><nowiki></span></nowiki></span>
 
 === Building from Sources ===
 If you are going to customize or extend Jagger beyond standard configuration tweaks you should deal with its sources. It's easy to checkout and build the project:
