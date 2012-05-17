@@ -10,10 +10,10 @@ It contains properties for managing:
 <ul>
 <li>roles with that Jagger instance could be launched (**MASTER**, **KERNEL**, **RDB_SERVER**, **REPORTER**, **COORDINATION_SERVER** and so on).
 <p><ul>
-<li><b>**MASTER**</b> is a node that distributes tests execution between **KERNEL**s, decides when workload should be stopped, gathers hi-level statistics.. Could exist only one instance within configuration.</li>
-<li><b>**KERNEL**</b> is a node that creates workload on a tested system. In the distributed mode any count of **KERNEL**s could be present.</li>
-<li><b>**COORDINATION_SERVER**</b> is a node that used for communication purpose between **MASTER**, **KERNEL**s, monitoring agents. Could exist only one instance within configuration.</li>
-<li><b>****RDB_SERVER****</b> is a node that responsible for storing aggregated data and execution summary. Currently MySQL and H2 could be used. Could exist only one instance within configuration.
+<li>**MASTER** is a node that distributes tests execution between **KERNEL**s, decides when workload should be stopped, gathers hi-level statistics.. Could exist only one instance within configuration.</li>
+<li>**KERNEL**</b> is a node that creates workload on a tested system. In the distributed mode any count of **KERNEL**s could be present.</li>
+<li>**COORDINATION_SERVER** is a node that used for communication purpose between **MASTER**, **KERNEL**s, monitoring agents. Could exist only one instance within configuration.</li>
+<li>**RDB_SERVER** is a node that responsible for storing aggregated data and execution summary. Currently MySQL and H2 could be used. Could exist only one instance within configuration.
 **REPORTER** is a node that responsible for reports building. Could be used for building reports on existing in DBMS data. Could exist only one instance within configuration.</li>
 </ul></p>
 </li>
@@ -42,7 +42,7 @@ Local mode is a mode within that whole infrastructure is launched in single JVM.
 
 Local profile location is `JAGGER_HOME/profiles/local`. That directory contains file `environment.properties` that overrides some properties from `default.environment.properties`.
 
-* chassis.roles setting value specifies what roles should be launched within one JVM. E.g. `chassis.roles=**MASTER**,**KERNEL**,**RDB_SERVER**,HTTP_**COORDINATION_SERVER**`
+* chassis.roles setting value specifies what roles should be launched within one JVM. E.g. `chassis.roles=MASTER,KERNEL,RDB_SERVER,HTTP_COORDINATION_SERVER`
 * `chassis.coordination.bean=memoryCoordinator` means that no external coordinator will be used for communication between **MASTER** and **KERNEL**. Coordinator with in-memory implementation will be used for that mode.
 * `chassis.log.storage.bean=localFileStorage` means that information for aggregation will be stored in local FileSystem.
 * `chassis.log.storage.file.workspace=${chassis.workspace}/storage` specifies path where information for aggregation should be stored.
@@ -77,13 +77,21 @@ Next roles are needed for distributed mode:
 * one instance with **COORDINATION_SERVER** role
 * one or more instances with **KERNEL** role
 
-Communication between **MASTER** and **KERNEL**s comes through **COORDINATION_SERVER**. **MASTER** doesn't have information about **KERNEL**s that will do workload before its start. **KERNEL** has an address of **COORDINATION_SERVER** (`chassis.coordinator.zookeeper.endpoint`) in it's config and registers on **COORDINATION_SERVER** after start. **MASTER** gets list of available **KERNEL**s from **COORDINATION_SERVER** and distributes tasks for execution among registered **KERNEL**s after start. Report with execution results available on **MASTER** after execution finished.
+Communication between **MASTER** and **KERNEL**s comes through **COORDINATION_SERVER**. 
+
+**MASTER** doesn't have information about **KERNEL**s that will do workload before its start. 
+
+**KERNEL** has an address of **COORDINATION_SERVER** (`chassis.coordinator.zookeeper.endpoint`) in it's config and registers on **COORDINATION_SERVER** after start. 
+
+**MASTER** gets list of available **KERNEL**s from **COORDINATION_SERVER** and distributes tasks for execution among registered **KERNEL**s after start. 
+
+Report with execution results available on **MASTER** after execution finished.
 
 ###**KERNEL** Configuration
 
 Typical `environment.properties` file for **KERNEL** role:
 
-    chassis.roles=**KERNEL**
+    chassis.roles=KERNEL
     chassis.coordinator.zookeeper.endpoint=macys-jagger1.vm.griddynamics.net:2181
     chassis.workspace=./jaggerworkspace
     chassis.storage.fs.default.name=hdfs://macys-jagger1.vm.griddynamics.net/
@@ -96,15 +104,21 @@ Typical `environment.properties` file for **KERNEL** role:
 
 Typical scenario of launching Jagger in a distributed mode:
 
-Multiple Jagger instances with **KERNEL** role (chassis.roles=**KERNEL**) are launched. 
-**KERNEL**s wait for **COORDINATION_SERVER** to register. Optional One or more monitoring agents start and wait for **COORDINATION_SERVER** to register. **MASTER** starts, parses tasks for execution list and waits for **COORDINATION_SERVER**. After **COORDINATION_SERVER** started **MASTER** retrieves list of active **KERNEL**s and monitoring agents. If active **KERNEL**s count < `chassis.conditions.min.**KERNEL**s.count` **MASTER** waits till more **KERNEL**s registered. If monitoring enabled (`chassis.conditions.monitoring.enable=true) and active agents count < `chassis.conditions.min.agents.count` **MASTER** waits till more monitoring agents registered.
-**MASTER** distributes tasks between active **KERNEL**s.
-After all tasks execution finished **MASTER** stores data about execution to DB and generates report.
-**MASTER** and **COORDINATION_SERVER** could be launched on the same server.
+* Multiple Jagger instances with **KERNEL** role (`chassis.roles=KERNEL`) are launched. 
+* **KERNEL**s are waiting for **COORDINATION_SERVER** to register. 
+* Optional One or more monitoring agents start and wait for **COORDINATION_SERVER** to register. 
+* **MASTER** starts, parses tasks for execution list and waits for **COORDINATION_SERVER**. 
+* After **COORDINATION_SERVER** started **MASTER** retrieves list of active **KERNEL**s and monitoring agents. 
+* If active **KERNEL**s count < `chassis.conditions.min.kernels.count` **MASTER** waits till more **KERNEL**s registered. 
+* If monitoring enabled (`chassis.conditions.monitoring.enable=true) and active agents count < `chassis.conditions.min.agents.count` **MASTER** waits till more monitoring agents registered. 
+* **MASTER** distributes tasks between active **KERNEL**s. 
+* After all tasks execution finished **MASTER** stores data about execution to DB and generates report. 
+* **MASTER** and **COORDINATION_SERVER** could be launched on the same server.
 
-Deploy Scripts
-Shell scripts that currently used for deploy located in JAGGER_HOME/trunk/distribution/*.sh
+### Deploy Scripts
 
-local mode - deploy_local_mode.sh
-distributed mode - deploy_multiple_**KERNEL**s.sh
-report only mode - deploy_local_mode_ReportOnly.sh
+Shell scripts that currently used for deploy located in `JAGGER_HOME/trunk/distribution/*.sh`
+
+* local mode - `deploy_local_mode.sh`
+* distributed mode - `deploy_multiple_kernels.sh`
+* report only mode - `deploy_local_mode_ReportOnly.sh`
