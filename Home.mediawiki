@@ -1,16 +1,10 @@
 == Obtaining Jagger ==
 === Distribution Download ===
-Jagger is distributed as a zip archive that contains Jagger binaries and all the dependencies. Distribution .zip could be retrieved using following pattern:
-{newcode}
-http://black.calf.lupus.griddynamics.net:8081/nexus/content/repositories/$RELEASE_PLACE/com/griddynamics/jagger/jagger-distribution/$RELEASE_TYPE/jagger-distribution-$RELEASE_TYPE-full.zip
-{newcode}
-where
-* $RELEASE_PLACE possible values: _snapshots_, _releases_.
-* $RELEASE_TYPE is a version number.
+Jagger is distributed as a zip archive that contains Jagger binaries, configuration, and all the dependencies. Distribution .zip could be retrieved from [[https://github.com/griddynamics/jagger/downloads]].
 
 Available distributions:
-* [Jagger 1.0.1 (R1 GA) |http://black.calf.lupus.griddynamics.net:8081/nexus/content/repositories/releases/com/griddynamics/jagger/jagger-distribution/1.0.1/jagger-distribution-1.0.1-full.zip]
-* [Jagger 1.0.1-SNAPSHOT (R1 Bugfix Branch)|http://black.calf.lupus.griddynamics.net:8081/nexus/content/repositories/snapshots/com/griddynamics/jagger/jagger-distribution/1.0.1-SNAPSHOT/jagger-distribution-1.0.1-SNAPSHOT-full.zip]
+
+
 
 === Building from Sources ===
 If you are going to customize or extend Jagger beyond standard configuration tweaks you should deal with its sources. It's easy to checkout and build the project:
