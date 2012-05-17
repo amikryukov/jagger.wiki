@@ -1,3 +1,5 @@
+__TOC__
+
 == Obtaining Jagger ==
 === Distribution Download ===
 Jagger is distributed as a zip archive that contains Jagger binaries, configuration, and all the dependencies. Distribution .zip could be retrieved from [[https://github.com/griddynamics/jagger/downloads]].
