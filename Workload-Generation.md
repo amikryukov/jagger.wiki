@@ -108,3 +108,9 @@ Workload tasks allows to configure termination strategy. Termination strategy de
 
 * `TerminateByTotalSampling` - stops when total number of invocations reached the limit
 * `TerminateByDuration` - performs execution in specified time interval
+
+## Session Configuration
+* Define invoker
+  At kernel side spring configuration file define bean that implements `com.griddynamics.jagger.invoker.Invoker` interface
+* Define scenario factory 
+  In spring configuration file define bean that implements `com.griddynamics.jagger.invoker.ScenarioFactory`. `QueryPoolScenarioFactory` can be used.
