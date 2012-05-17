@@ -83,9 +83,7 @@ public class SearchProductsInvoker extends HessianInvoker<CatalogService, Produc
 ### Scenario 
 Scenario is responsible for interaction with the SuT. It holds state of communicaion and is not thread safe. 
 
-### ScenarioFactory
 ScenarioFactory creates scenario instance for each thread during workload task execution. 
-
 QueryPoolScenarioFactory is default implementation of ScenarioFactory. It allows to perform workload with multiple queries across several endpoints.
 
 Query pool scenario requires load balancer algorithm to be defined. Two load balancers can be used:
@@ -98,4 +96,16 @@ Tasks and scenarios in jagger are able to emit events during execution. This eve
 * DurationCollector - Collects duration of the invocation.
 * InformationCollector - Collects number of failures and total invocations count.
 * ValidationCollector - Allows to validate responses using custom validator
+
+### Clocks
+Workload generation strategy is plugable. WorkloadTask distributor uses WorkloadClock to adjust workload strategy. It can be configured using clockConfiguration property. Two clocks are available out of the box:
+
+* `com.griddynamics.jagger.engine.e1.scenario.TpsClockConfiguration` - Maintains a certain level of total throughput controlled by feedback from kernel. Total throughput can be specified as an arbitrary function of time.
+* `com.griddynamics.jagger.engine.e1.scenario.VirtualUsersClockConfiguration` - Allows to specify fixed number of virtual users
+
+### Termination Strategies
+Workload tasks allows to configure termination strategy. Termination strategy defines workload stop condition. There is two default termination strategies available with jagger distribution:
+
+* `TerminateByTotalSampling` - stops when total number of invocations reached the limit
+* `TerminateByDuration` - performs execution in specified time interval
 
