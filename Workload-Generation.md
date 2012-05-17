@@ -46,3 +46,9 @@ Example of workload task that creates workload on [[http://google.com]] server i
 	</property>
     </bean>
 ```
+
+* name and version – Task is named as "google-home-page-workload" and it's version is "1". Name and version are used for report generation and session comparation
+* scenarioFactory – Defines algorithm of workload. Invocation of google.com page via http protocol is specified. See invokers API.
+* collectors – List of collectors responsible for gathering information during workload. Duration and inforamtion collectors are specified.
+* clockConfiguration – Workload clock configuration. Jagger will simulate 50 virtual users workload.
+* terminateStrategyConfiguration – Termination strategy configuration. Workload will be terminated after 30 seconds.
