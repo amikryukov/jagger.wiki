@@ -52,3 +52,29 @@ Example of workload task that creates workload on [[http://google.com]] server i
 * collectors – List of collectors responsible for gathering information during workload. Duration and inforamtion collectors are specified.
 * clockConfiguration – Workload clock configuration. Jagger will simulate 50 virtual users workload.
 * terminateStrategyConfiguration – Termination strategy configuration. Workload will be terminated after 30 seconds.
+
+## Invokers and Scenarios
+Jagger has a flexible configuration of remote services invocation strategy. Invokers and Scenarios are the core concepts to work with.
+
+Invoker is responsible for invocation of services on SuT with specified query and endpoint. It encapsulates protocol and transport of remote service execution. Jagger allows to invoke rest, soap and hessian services out of the box.
+
+`com.griddynamics.jagger.invoker.http.HttpInvoker` and `com.griddynamics.jagger.invoker.soap.SOAPInvoker` can be simply used for configuartion but 
+`com.griddynamics.jagger.invoker.hessian.HessianInvoker` is an abstract class and you have to create your own implementation and override `invokeService()` method. For example:
+
+```java
+public class SearchProductsInvoker extends HessianInvoker<CatalogService, ProductQueryDTO, ProductIDResultSetDTO> {
+    @Override
+    protected Class<CatalogService> getClazz() {
+        return CatalogService.class;
+    }
+ 
+    @Override
+    protected ProductIDResultSetDTO invokeService(CatalogService service, ProductQueryDTO query) {
+        try {
+            return service.searchProducts(query);
+        } catch (DataObjectNotFoundException e) {
+            throw Throwables.propagate(e);
+        }
+    }
+}
+```
