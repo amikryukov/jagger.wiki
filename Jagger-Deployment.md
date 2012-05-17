@@ -79,13 +79,7 @@ Next roles are needed for distributed mode:
 
 Communication between **MASTER** and **KERNEL**s comes through **COORDINATION_SERVER**. 
 
-**MASTER** doesn't have information about **KERNEL**s that will do workload before its start. 
-
-**KERNEL** has an address of **COORDINATION_SERVER** (`chassis.coordinator.zookeeper.endpoint`) in it's config and registers on **COORDINATION_SERVER** after start. 
-
-**MASTER** gets list of available **KERNEL**s from **COORDINATION_SERVER** and distributes tasks for execution among registered **KERNEL**s after start. 
-
-Report with execution results available on **MASTER** after execution finished.
+**MASTER** doesn't have information about **KERNEL**s that will do workload before its start. **KERNEL** has an address of **COORDINATION_SERVER** (`chassis.coordinator.zookeeper.endpoint`) in it's config and registers on **COORDINATION_SERVER** after start. **MASTER** gets list of available **KERNEL**s from **COORDINATION_SERVER** and distributes tasks for execution among registered **KERNEL**s after start. Report with execution results available on **MASTER** after execution finished.
 
 ###**KERNEL** Configuration
 
