@@ -4,32 +4,18 @@ Jagger is distributed as a zip archive that contains Jagger binaries, configurat
 
 Available distributions:
 
-Set '''text''' color by using 
-<span style="color:#009000">'''<nowiki><span style="color:#009000"></nowiki>'''</span> 
-TEXT
-<span style="color:#009000">'''<nowiki></span></nowiki>'''</span>
-
-Set '''background''' color by using 
-<span style="background:#00FF00"><nowiki><span style="background:#00FF00"></nowiki></span>
-TEXT
-<span style="background:#00FF00"><nowiki></span></nowiki></span>
-
-Set '''both''' by using 
-<span style="color:#FFFFFF; background:#FF69B4"><nowiki><span style="color:#FFFFFF; background:#FF69B4"></nowiki></span>
-TEXT
-<span style="color:#FFFFFF; background:#FF69B4"><nowiki></span></nowiki></span>
-
 === Building from Sources ===
 If you are going to customize or extend Jagger beyond standard configuration tweaks you should deal with its sources. It's easy to checkout and build the project:
+
 * Checkout Jagger
-** Make sure that SVN 1.6 client, Maven 2, and Oracle JDK 1.6 are installed.
-** Create your Jagger home directory (a directory where code base will be downloaded to) and set it as an active directory: {code}cd JAGGER_HOME{code}
-** Checkout code using the following command: {code}svn checkout https://svn.griddynamics.net/svn/jagger/{code}
+** Make sure that GIT client, Maven 2, and Oracle JDK 1.6 are installed.
+** Create your Jagger home directory (a directory where code base will be downloaded to) and set it as an active directory: <pre>cd JAGGER_HOME</pre>
+** Checkout code using the following command: <pre>git clone git@github.com:griddynamics/jagger.git</pre>
 
 * Build Jagger
-** Make sure that http://black.calf.lupus.griddynamics.net:8081/nexus/content/repositories/ accessible. If you are building Jagger without access to GD repository you probably will need to manually download some dependencies like [SIGAR|http://www.hyperic.com/products/sigar] and put them to your Maven artifacts repository.
-** Run {code}cd JAGGER_HOME/jagger/trunk/parent{code}
-** Run {code}mvn clean install{code} After that command execution jagger/trunk/distribution/target/jagger-distribution-_&RELEASE_TYPE_-full.zip will be generated.
+<pre> cd JAGGER_HOME/
+mvn clean install 
+</pre>
 
 h2. Getting Started
 This section describes how to run a simple test configuration that is bundled with the Jagger distribution.
