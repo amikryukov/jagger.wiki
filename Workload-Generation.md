@@ -163,4 +163,5 @@ Workload tasks allows to configure termination strategy. Termination strategy de
                 <ref id="searchProducts"/>          
             </list>
         </property>
-    </bean>    ```
+    </bean>    
+    ```
