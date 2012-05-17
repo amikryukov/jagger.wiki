@@ -59,7 +59,7 @@ java -classpath "./modules/chassis/*:./modules/diagnostics/*:./lib/*:./configura
 
 Monitoring can used as standalone task or as attendant to workload. To run monitoring as a standalone task you have to specify the `MonitoringTask` in a configuration.
 
-```xml 
+```xml
     <bean id="monitoring" class="com.griddynamics.jagger.monitoring.MonitoringTask">
         <property name="name" value="Monitoring" />
         <property name="terminationStrategy">
@@ -69,4 +69,3 @@ Monitoring can used as standalone task or as attendant to workload. To run monit
         </property>
      </bean>
 ```
-
