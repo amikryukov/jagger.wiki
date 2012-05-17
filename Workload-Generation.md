@@ -165,5 +165,6 @@ Workload tasks allows to configure termination strategy. Termination strategy de
         </property>
     </bean>    
     ```
+
 ## New Test-Task-User configuration
 **TODO**
