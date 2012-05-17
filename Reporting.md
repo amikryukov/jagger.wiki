@@ -61,3 +61,9 @@ could be used. If default strategy and strategy that could be achieved by spring
     </bean>
 ```
 
+is not enough than `com.griddynamics.jagger.engine.e1.reporting.DecisionMaker` should be implemented.
+
+## Configuring plots list
+It's possible to configure plots list that should be present in final report. For more information see
+`JAGGER_HOME/chassis/configuration/configuration/reporter/monitoring.reporting.conf.xml` 
+Bean name is `monitoringPlotGroups`
