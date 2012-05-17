@@ -134,23 +134,23 @@ Workload tasks allows to configure termination strategy. Termination strategy de
     </bean>
     ```
 * Define workload task
-  In spring configuration define instance of class `com.griddynamics.jagger.engine.e1.scenario.WorkloadTask`. Define workload clock configuration and termination strategy.
+  In spring configuration file define bean that implements `com.griddynamics.jagger.invoker.ScenarioFactory`. `QueryPoolScenarioFactory` can be used.
     ```xml
-    <bean id="searchProducts" class="com.griddynamics.jagger.engine.e1.scenario.WorkloadTask">
-        <property name="name" value="search-products"/>
-        <property name="version" value="1" />
-        <property name="scenarioFactory" ref="searchProductScenario" />
-        <property name="clockConfiguration">
-            <bean class="com.griddynamics.jagger.engine.e1.scenario.VirtualUsersClockConfiguration">
-                <property name="tickInterval" value="1000"/>
-                <property name="users" value="10"/>
+    <bean id="searchProductScenario" class="com.griddynamics.jagger.invoker.QueryPoolScenarioFactory">
+        <property name="loadBalancer">
+            <bean class="com.griddynamics.jagger.invoker.RoundRobinLoadBalancer">
+ 
+                <constructor-arg>
+                    <bean class="com.griddynamics.jagger.demo.macys.SearchProductsQueryPool">
+                    </bean>
+                </constructor-arg>
+                <constructor-arg>
+                    <list>
+                        <value></value>
+                    </list>
+                </constructor-arg>
             </bean>
         </property>
-        <property name="terminateStrategyConfiguration">
-            <bean class="com.griddynamics.jagger.engine.e1.scenario.TerminateByDuration">
-                <property name="seconds" value="180"/>
-            </bean>
-        </property>
+        <property name="invokerClass" ref="com.griddynamics.jagger.demo.macys.SearchProductsInvoker"/>
     </bean>
-    ``` 
-
+    ```
