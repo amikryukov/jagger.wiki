@@ -78,3 +78,15 @@ public class SearchProductsInvoker extends HessianInvoker<CatalogService, Produc
     }
 }
 ```
+
+Scenario is responsible for interaction with the SuT. It holds state of communicaion and is not thread safe. ScenarioFactory creates scenario instance for each thread during workload task execution. QueryPoolScenarioFactory is default implementation of ScenarioFactory. It allows to perform workload with multiple queries across several endpoints.
+
+Query pool scenario requires load balancer algorithm to be defined. Two load balancers can be used:
+
+### RoundRobinLoadBalancer:
+Encapsulates round robin algorithm. For input: endpoints [e1, e2] and queries [q1, q2, q3] returns (invoker, query) pairs in following order: (e1, q1), (e2, q2), (e1, q3), (e2, q1), (e1, q2), (e2, q3).
+
+### OneByOneLoadBalancer:
+Schedules queries across endpoints one by one. For input: endpoints [e1, e2] and queries [q1, q2, q3] executes actions in following order: (e1, q1),
+(e2, q1), (e1, q2), (e2, q2), (e1, q3), (e2, q3).
+
