@@ -1,43 +1,44 @@
-h1. Table of Contents
 
-{toc:indent=20px|maxLevel=4|minLevel=2}
+{| align="right"
+  | __TOC__
+  |}
 
-h2. Obtaining Jagger
-h3. Distribution Download
+== Obtaining Jagger ==
+=== Distribution Download ===
 Jagger is distributed as a zip archive that contains Jagger binaries and all the dependencies. Distribution .zip could be retrieved using following pattern:
 {newcode}
-http://black.calf.lupus.griddynamics.net:8081/nexus/content/repositories/$RELEASE_PLACE/com/griddynamics/jagger/jagger-distribution/$RELEASE_TYPE/jagger-distribution-$RELEASE_TYPE-full.zip 
+http://black.calf.lupus.griddynamics.net:8081/nexus/content/repositories/$RELEASE_PLACE/com/griddynamics/jagger/jagger-distribution/$RELEASE_TYPE/jagger-distribution-$RELEASE_TYPE-full.zip
 {newcode}
-where 
-* $RELEASE_PLACE possible values: _snapshots_, _releases_. 
-* $RELEASE_TYPE is a version number. 
+where
+* $RELEASE_PLACE possible values: _snapshots_, _releases_.
+* $RELEASE_TYPE is a version number.
 
 Available distributions:
 * [Jagger 1.0.1 (R1 GA) |http://black.calf.lupus.griddynamics.net:8081/nexus/content/repositories/releases/com/griddynamics/jagger/jagger-distribution/1.0.1/jagger-distribution-1.0.1-full.zip]
 * [Jagger 1.0.1-SNAPSHOT (R1 Bugfix Branch)|http://black.calf.lupus.griddynamics.net:8081/nexus/content/repositories/snapshots/com/griddynamics/jagger/jagger-distribution/1.0.1-SNAPSHOT/jagger-distribution-1.0.1-SNAPSHOT-full.zip]
 
-h3. Building from Sources
-If you are going to customize or extend Jagger beyond standard configuration tweaks you should deal with its sources. It's easy to checkout and build the project: 
+=== Building from Sources ===
+If you are going to customize or extend Jagger beyond standard configuration tweaks you should deal with its sources. It's easy to checkout and build the project:
 * Checkout Jagger
 ** Make sure that SVN 1.6 client, Maven 2, and Oracle JDK 1.6 are installed.
-** Create your Jagger home directory (a directory where code base will be downloaded to) and set it as an active directory: {code}cd JAGGER_HOME{code} 
+** Create your Jagger home directory (a directory where code base will be downloaded to) and set it as an active directory: {code}cd JAGGER_HOME{code}
 ** Checkout code using the following command: {code}svn checkout https://svn.griddynamics.net/svn/jagger/{code}
 
-* Build Jagger 
+* Build Jagger
 ** Make sure that http://black.calf.lupus.griddynamics.net:8081/nexus/content/repositories/ accessible. If you are building Jagger without access to GD repository you probably will need to manually download some dependencies like [SIGAR|http://www.hyperic.com/products/sigar] and put them to your Maven artifacts repository.
 ** Run {code}cd JAGGER_HOME/jagger/trunk/parent{code}
 ** Run {code}mvn clean install{code} After that command execution jagger/trunk/distribution/target/jagger-distribution-_&RELEASE_TYPE_-full.zip will be generated.
 
 h2. Getting Started
-This section describes how to run a simple test configuration that is bundled with the Jagger distribution. 
+This section describes how to run a simple test configuration that is bundled with the Jagger distribution.
 
 * Unpack the distribution {code}unzip jagger-distribution-_&RELEASE_TYPE_-full.zip -d jagger-distribution-_&RELEASE_TYPE_-full{code}
 
 File jagger/trunk/distribution/target/jagger-distribution-_&RELEASE_TYPE_-full.zip contains:
 * configuration - Configuration for Jagger modules.
-* libs - third party libraries used by Jagger. 
+* libs - third party libraries used by Jagger.
 * modules - Jagger core logic.
-* profiles - instruction to Jagger about modules that should be launched (local, ci-report, distributed). 
+* profiles - instruction to Jagger about modules that should be launched (local, ci-report, distributed).
 * shell scripts for launching.
 
 Steps for running Jagger in the local mode with configuration for Google requesting with pool of queries are specified below.
@@ -50,8 +51,8 @@ Steps for running Jagger in the local mode with configuration for Google request
 *** under Windows {code}java -Xmx2048m -Xms2048m -classpath "modules/chassis/*;modules/diagnostics/*;lib/*;configuration/boot/" -Dlog4j.configuration=jagger.log4j.properties com.griddynamics.jagger.JaggerLauncher profiles/local/environment.properties{code}
 * After execution finished *report.pdf* is available in the current directory {code}JAGGER_HOME/jagger/trunk/distribution/target/jagger-distribution-_&RELEASE_TYPE_-full/jagger-distribution-_&RELEASE_TYPE_{code}
 
-h2. Jagger Deployment
-h3. Introduction to the System Configuration
+== Jagger Deployment ==
+=== Introduction to the System Configuration ===
 Jagger is pretty configurable system. It could be launched in local or distributed mode, with internal or external DBMS, with or without monitoring agents.
 All specified could be be configured with corresponding properties.
 The main configuration Jagger's file is *default.environment.properties*.
@@ -68,31 +69,31 @@ It contains properties for managing:
 
 Every property from *default.environment.properties* could be overridden in *profile* or from a command line during system start.
 
-h3. Jagger Profiles
+=== Jagger Profiles ===
 Currently existing profiles:
 * local - profile for running Jagger in local mode on developer's machine.
 * ci-local - profile for running Jagger in local mode on virtual machine.
 * ci-distributed - profile for running Jagger in distributed mode on virtual machines.
 * ci-report - profile for running Jagger in report generation mode on virtual machine.
 
-Samples of profile choosing for Jagger start: {code}./start.sh profiles/local/environment.properties{code} {code}./start.sh profiles/ci-reporter/environment-reporter.properties{code} 
+Samples of profile choosing for Jagger start: {code}./start.sh profiles/local/environment.properties{code} {code}./start.sh profiles/ci-reporter/environment-reporter.properties{code}
 
-h3. Local Mode
+=== Local Mode ===
 Local mode is a mode within that whole infrastructure is launched in single JVM.
 Local profile location: {code}JAGGER_HOME/jagger/trunk/distribution/target/jagger-distribution-_&RELEASE_TYPE_-full/jagger-distribution-_&RELEASE_TYPE_/profiles/local{code}
 That directory contains file *environment.properties* that overrides some properties from *default.environment.properties*.
-* 
+*
 {code}chassis.roles=MASTER,KERNEL,RDB_SERVER,HTTP_COORDINATION_SERVER{code} *chassis.roles* setting value specifies what roles should be launched within one JVM.
-* 
+*
 {code}chassis.coordination.bean=memoryCoordinator{code} means that no external coordinator will be used for communication between MASTER and KERNEL. Coordinator with in-memory implementation will be used for that mode.
-* 
+*
 {code}chassis.log.storage.bean=localFileStorage{code} means that information for aggregation will be stored in local FileSystem.
-* 
+*
 {code}chassis.log.storage.file.workspace=${chassis.workspace}/storage{code} specifies path where information for aggregation should be stored.
 
-h3. External RDBMS for Storing Test Results
+=== External RDBMS for Storing Test Results ===
 Jagger can store final results in its own embedded database or in external database. The last alternative slightly complicates deployment (you need to deploy and configure standalone RDBMS), but enable you to browse and manage test results at any time using any DB visualization tool.
-   
+
 To make Jagger use external database the next properties should be overridden in profile's *environment.properties* file:
 * chassis.storage.rdb.client.driver
 * chassis.storage.rdb.client.url
@@ -109,7 +110,7 @@ chassis.storage.rdb.password=******
 chassis.storage.hibernate.dialect=org.hibernate.dialect.MySQL5Dialect
 {code}
 
-h3. Distributed Mode
+=== Distributed Mode ===
 For extensive workload creation Jagger could be launched on multiple servers.
 Next roles are needed for distributed mode:
 * one instance with MASTER role
@@ -117,7 +118,7 @@ Next roles are needed for distributed mode:
 * one or more instances with KERNEL role
 
 Communication between MASTER and KERNELs comes through COORDINATION_SERVER. MASTER doesn't have information about KERNELs that will do workload before its start.
-KERNEL has an address of COORDINATION_SERVER (chassis.coordinator.zookeeper.endpoint) in it's config and registers on COORDINATION_SERVER after start. MASTER gets list of available KERNELs from COORDINATION_SERVER and distributes tasks for execution among registered KERNELs after start. Report with execution results available on MASTER after execution finished.    
+KERNEL has an address of COORDINATION_SERVER (chassis.coordinator.zookeeper.endpoint) in it's config and registers on COORDINATION_SERVER after start. MASTER gets list of available KERNELs from COORDINATION_SERVER and distributes tasks for execution among registered KERNELs after start. Report with execution results available on MASTER after execution finished.
 
 h4. KERNEL Configuration
 Typical environment.properties file for KERNEL role
@@ -146,18 +147,18 @@ Typical scenario of launching Jagger in a distributed mode:
 *** If active KERNELs count < _chassis.conditions.min.kernels.count_ MASTER waits till more KERNELs registered.
 *** If monitoring enabled (_chassis.conditions.monitoring.enable=true_) and active agents count < _chassis.conditions.min.agents.count_ MASTER waits till more monitoring agents registered.
 ** MASTER distributes tasks between active KERNELs.
-** After all tasks execution finished MASTER stores data about execution to DB and generates report.  
+** After all tasks execution finished MASTER stores data about execution to DB and generates report.
 
 _MASTER and COORDINATION_SERVER could be launched on the same server._
 
-h3. Deploy Scripts
+=== Deploy Scripts ===
 Shell scripts that currently used for deploy located in *JAGGER_HOME*/trunk/distribution/*.sh
 
 * local mode - deploy_local_mode.sh
 * distributed mode - deploy_multiple_kernels.sh
 * report only mode - deploy_local_mode_ReportOnly.sh
 
-h2. Workload Generation
+== Workload Generation ==
 
 To start working with Jagger you have to define configuration, a list of tasks that will be executed one-by-one. Jagger at nutshell is an extensible tool that can execute tasks of different nature.
 
@@ -219,7 +220,7 @@ Jagger has a flexible configuration of remote services invocation strategy. Invo
 
 Invoker is responsible for invocation of services on SuT with specified query and endpoint. It encapsulates protocol and transport of remote service execution. Jagger allows to invoke rest, soap and hessian services out of the box.
 
-*com.griddynamics.jagger.invoker.http.HttpInvoker* and *com.griddynamics.jagger.invoker.soap.SOAPInvoker* can be simply used for configuartion but 
+*com.griddynamics.jagger.invoker.http.HttpInvoker* and *com.griddynamics.jagger.invoker.soap.SOAPInvoker* can be simply used for configuartion but
 *com.griddynamics.jagger.invoker.hessian.HessianInvoker* is an abstract class and you have to create your own implementation and override *invokeService* method. For example:
 
 {code}
@@ -295,7 +296,7 @@ h4. Session Configuration
 
 1. Define invoker
 
-At kernel side spring configuration file define bean that implements com.griddynamics.jagger.invoker.Invoker interface  
+At kernel side spring configuration file define bean that implements com.griddynamics.jagger.invoker.Invoker interface
 {code:xml}
     <bean id="searchProductsInvoker" class="com.griddynamics.jagger.demo.macys.SearchProductsInvoker">
     </bean>
@@ -358,14 +359,14 @@ In spring configuration define instance of class com.griddynamics.jagger.master.
 		class="com.griddynamics.jagger.master.configuration.Configuration">
 	        <property name="tasks">
 			<list>
-				<ref id="searchProducts"/>			
+				<ref id="searchProducts"/>
 			</list>
 		</property>
 	</bean>
 {code}
 
-h2. Monitoring Capabilities
-Monitoring agent is functionality that allows to 
+== Monitoring Capabilities ==
+Monitoring agent is functionality that allows to
 * gather information about available system resources
 ** CPU
 ** Memory
@@ -377,7 +378,7 @@ Monitoring agent is functionality that allows to
 Monitoring agent codebase {code}*JAGGER_HOME*/trunk/monitoring/agent/{code}
 Current implementation uses Sigar (http://www.hyperic.com/products/sigar) for system resources monitoring and uses javax.management.MBeanServerConnection for information about System Under Test (_SUT_) gathering.
 
-h3. Monitoring agent life-cycle.
+=== Monitoring agent life-cycle. ===
 # Monitoring agent is launched on the same server with _SUT_.
 # Pinging _cometd_ (http://cometd.org/) COORDINATION_SERVER implementation {code}chassis.coordination.cometd.url{code}
 ## Registers on COORDINATION_SERVER after it's available.
@@ -386,7 +387,7 @@ h3. Monitoring agent life-cycle.
 # Receives Stop command from COORDINATION_SERVER.
 # goto 2)
 
-h3. Monitoring configuration
+=== Monitoring configuration ===
 Agent(s) will register on COORDINATION_SERVER if agent(s) started on _SUT_ server.
 To make MASTER wait for agent(s) set properties in corresponding environment.properties
 {code}
@@ -400,18 +401,18 @@ Default value (value defined in default.environment.properties) is 100 milliseco
 h4. Sigar configuration.
 Sigar doesn't need any configuration. It analyzes whole localhost resources (irrespective how many processes except _SUT_ are launched there).
 h4. JMX monitoring configuration.
-To enable _SUT_ monitoring via JMX {code}jmx.enabled{code} should be set in *true* and opened port (ports) added to {code}jmx.ports{code} in *agent.properties*. 
+To enable _SUT_ monitoring via JMX {code}jmx.enabled{code} should be set in *true* and opened port (ports) added to {code}jmx.ports{code} in *agent.properties*.
 h5. Open jmx port during _SUT_ start.
 Add properties to application server start script.
 {code}-Dcom.sun.management.jmxremote.port=9870 -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.authenticate=false{code}
 
-h3. Monitoring agent start
+=== Monitoring agent start ===
 Monitoring agent could be launched using maven:
 {code}mvn -f JAGGER_HOME/trunk/monitoring/agent/pom.xml clean install -e -Prun{code}
 Or from command line:
 {code}java -classpath "./modules/chassis/*:./modules/diagnostics/*:./lib/*:./configuration/boot/" -Djava.library.path=./lib/native com.griddynamics.jagger.agent.AgentStarter{code}
 
-h3. Monitoring task configuration
+=== Monitoring task configuration ===
 Monitoring can used as standalone task or as attendant to workload.
 
 To run monitoring as a standalone task you have to specify the MonitoringTask in a configuration.
@@ -427,7 +428,7 @@ To run monitoring as a standalone task you have to specify the MonitoringTask in
                 </bean>
 {code}
 
-To use monitoring as an attendant to workload task you have to use CompositeTask. Children of composite task will be executed in parallel. 
+To use monitoring as an attendant to workload task you have to use CompositeTask. Children of composite task will be executed in parallel.
 
 Here is a sample composite configuration:
 
@@ -437,7 +438,7 @@ Here is a sample composite configuration:
             <bean>
     		...
 		Some workload configuration
-		...            
+		...
             </bean>
         </property>
 
@@ -448,7 +449,7 @@ Here is a sample composite configuration:
                     <property name="terminationStrategy">
                         <bean class="com.griddynamics.jagger.monitoring.InfiniteDuration"/>
                     </property>
-                    
+
                 </bean>
             </list>
         </property>
@@ -468,7 +469,7 @@ To be able to view monitoring reporting monitoringAggregator have to added to co
             <list>
                 ...
                 listeners list
-                ...               
+                ...
             </list>
         </property>
         <property name="taskExecutionListeners">
@@ -483,14 +484,14 @@ To be able to view monitoring reporting monitoringAggregator have to added to co
 
 {code}
 
-h2. Profiling Capabilities
-Profiling collects information about methods execution on _SUT_ via JMX. To enable profiling use *jmx.enabled*. 
+== Profiling Capabilities ==
+Profiling collects information about methods execution on _SUT_ via JMX. To enable profiling use *jmx.enabled*.
 Profiled methods list could be configured in {code}JAGGER_HOME/trunk/monitoring/agent/src/main/resources/spring/diagnostics.conf.xml{code} bean name: *samplingProfiler*.
 
-h3. Jagger Diagnostics as a Component
+=== Jagger Diagnostics as a Component ===
 One can use Jagger Diagnostics as a an independent profiling library. Jagger R1 provides sampling CPU profiler that works via JMX and able to collect statistics about methods invocation and detect hot spots. See [JavaDocs|http://ci.macys.griddynamics.net/view/Jagger/job/Jagger4Giants-smoke-Distribution/ws/diagnostics/target/apidocs/index.html] for more information.
 
-h2. Reporting
+== Reporting ==
 After tests execution Jagger generates report. Reports could be generated in pdf(recommended) and html formats.
 Output format could be set using properties:
 {code}
@@ -498,7 +499,7 @@ chassis.master.reporting.report.format=PDF
 chassis.master.reporting.report.file.name=report.pdf
 {code}
 
-h3. Report sections description.
+=== Report sections description ===
 * Session summary
 ** Session id. Unique identifier that could be used for session comparison.
 ** Session's start and end time
@@ -524,13 +525,13 @@ h3. Report sections description.
 * _Scalability Plots_ - section contains throughput/thread count, latency/thread count plots.
 * _Test Details_ - contains more detailed plots of throughput/time, latency/time, total system resources utilization (CPU, memory, TCP connections, TCP traffic, GC runs), system resources utilization by _SUT_ (memory, GC runs), profiler results (only top methods traces are in the report).
 
-h3. Decision makers.
-For specifying rules for session comparison and session status treating 
+=== Decision makers ===
+For specifying rules for session comparison and session status treating
 {code}
 com.griddynamics.jagger.engine.e1.reporting.DefaultSessionComparisonDecisionMaker
 com.griddynamics.jagger.engine.e1.reporting.DefaultSessionStatusDecisionMaker
 {code}
-could be used. If default strategy and strategy that could be achieved by spring configuration editing 
+could be used. If default strategy and strategy that could be achieved by spring configuration editing
 {code}
     <bean id="sessionComparisonDecisionMaker"
           class="com.griddynamics.jagger.engine.e1.reporting.DefaultSessionComparisonDecisionMaker">
@@ -551,26 +552,26 @@ could be used. If default strategy and strategy that could be achieved by spring
 {code}
 is not enough {code}com.griddynamics.jagger.engine.e1.reporting.DecisionMaker{code} should be implemented.
 
-h3. Configuring plots list.
+=== Configuring plots list ===
 It's possible to configure plots list that should be present in final report. For more information see {code}JAGGER_HOME/trunk/chassis/configuration/configuration/reporter/monitoring.reporting.conf.xml{code}
 Bean name is *monitoringPlotGroups*
 
-h2. Database schema.
+== Database schema. ==
 Two types of tables are present in schema.
 * _KeyValue_ table represents key-value storage and holds intermediate information to be aggregated after test execution finished.
-It currently stored in common DB (H2 in local mode and MySQL in distributed mode) but could be easily moved to some key-value implementation in case of necessity. 
+It currently stored in common DB (H2 in local mode and MySQL in distributed mode) but could be easily moved to some key-value implementation in case of necessity.
 * All other tables store aggregated summary for reports generation. That information could be used for report building and sessions comparison. That tables could be divided by mission.
 ** _TaskData_ - used for task description (workload, composites are also tasks).
 ** _WorkloadData_, _WorkloadTaskData_, _WorkloadDetails_ - used for storing aggregated info about Workload for report.
 ** _Percentile_, _TimeLatencyPercentile_, _TimeInvocationStatistics_, _WorkloadProcessDescriptiveStatistics_, _WorkloadProcessLatencyPercentile_. - used for percentiles summary calculation and throughput/latency plots drawing.
-** _ProfilingSuT_, _MonitoringStatistics_ - monitoring summary. 
-** _Session_, _SessionData_ - session summary. 
+** _ProfilingSuT_, _MonitoringStatistics_ - monitoring summary.
+** _Session_, _SessionData_ - session summary.
 ** _ValidationResultEntity_ - validation results summary.
 
-h2. Known pitfalls.
+== Known pitfalls. ==
 * Throughput and latency plots could have ZERO points at the same time. That means Jagger hasn't done any request to SuT (system under test) in that period.
-* Jagger test could increase SuT load many times. Test configuration contains test that increase CPU load average to (26.66, 13.92, 6.46). Under that load SuT couldn't return 
+* Jagger test could increase SuT load many times. Test configuration contains test that increase CPU load average to (26.66, 13.92, 6.46). Under that load SuT couldn't return
 monitoring and profiling information correctly. That is why some monitoring and profiling plots could be missed in resulting report.
 
-h2. Architecture and Desing
+== Architecture and Design ==
 You can find information about Jagger architecture and design in [Jagger R1 White Paper|Home^jagger-r1-white-paper.pdf]
