@@ -77,9 +77,9 @@ Here is a sample composite configuration:
     <bean id="composite" class="com.griddynamics.jagger.master.CompositeTask">
         <property name="leading">
             <bean>
-            ...
-        Some workload configuration
-        ...            
+                ... 
+                Some workload configuration
+                ...            
             </bean>
         </property>
  
@@ -94,6 +94,31 @@ Here is a sample composite configuration:
                 </bean>
             </list>
         </property>
- 
+     </bean>
+```
+
+Not that execution of the task will be completed when all leading tasks are done, attendant tasks will be forced to shut down so you can specify `InfiniteDuration` as a termination strategy.
+
+To be able to view monitoring reporting `monitoringAggregator` have to added to configuration task execution listeners list:
+
+```xml
+    <bean id="configuration"
+          class="com.griddynamics.jagger.master.configuration.Configuration" abstract="true">
+        <property name="sessionExecutionListeners">
+            <list>
+                ...
+                listeners list
+                ...               
+            </list>
+        </property>
+        <property name="taskExecutionListeners">
+            <list>
+                ...
+                other listeners
+                ...
+                <ref bean="monitoringAggregator"/>
+            </list>
+        </property>
     </bean>
 ```
+
