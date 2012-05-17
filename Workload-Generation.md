@@ -153,3 +153,24 @@ Workload tasks allows to configure termination strategy. Termination strategy de
         </property>
     </bean>
     ```
+* Define configuration
+  In spring configuration define instance of class `com.griddynamics.jagger.master.configuration.Configuration` and specify list of tasks. `com.griddynamics.jagger.master.CompositeTask` can be used to define parallel task execution.
+    ```xml
+<bean id="searchProducts" class="com.griddynamics.jagger.engine.e1.scenario.WorkloadTask">
+        <property name="name" value="search-products"/>
+        <property name="version" value="1" />
+        <property name="scenarioFactory" ref="searchProductScenario" />
+        <property name="clockConfiguration">
+            <bean class="com.griddynamics.jagger.engine.e1.scenario.VirtualUsersClockConfiguration">
+                <property name="tickInterval" value="1000"/>
+                <property name="users" value="10"/>
+            </bean>
+        </property>
+        <property name="terminateStrategyConfiguration">
+            <bean class="com.griddynamics.jagger.engine.e1.scenario.TerminateByDuration">
+                <property name="seconds" value="180"/>
+            </bean>
+        </property>
+    </bean>
+    ```
+
