@@ -63,7 +63,7 @@ To make Jagger use external database the next properties should be overridden in
 MySQL is a typical choice for external DB. Configuration for MySQL looks as follows:
 
     chassis.storage.rdb.client.driver=com.mysql.jdbc.Driver
-    chassis.storage.rdb.client.url=jdbc:mysql://macys-jagger1.vm.griddynamics.net:3306/jaggerdb
+    chassis.storage.rdb.client.url=jdbc:mysql://test-jagger1.vm.griddynamics.net:3306/jaggerdb
     chassis.storage.rdb.username=******
     chassis.storage.rdb.password=******
     chassis.storage.hibernate.dialect=org.hibernate.dialect.MySQL5Dialect
@@ -87,11 +87,11 @@ Communication between **MASTER** and **KERNEL**s comes through **COORDINATION_SE
 Typical `environment.properties` file for **KERNEL** role:
 
     chassis.roles=KERNEL
-    chassis.coordinator.zookeeper.endpoint=macys-jagger1.vm.griddynamics.net:2181
+    chassis.coordinator.zookeeper.endpoint=test-jagger1.vm.griddynamics.net:2181
     chassis.workspace=./jaggerworkspace
-    chassis.storage.fs.default.name=hdfs://macys-jagger1.vm.griddynamics.net/
+    chassis.storage.fs.default.name=hdfs://test-jagger1.vm.griddynamics.net/
     chassis.storage.rdb.client.driver=com.mysql.jdbc.Driver
-    chassis.storage.rdb.client.url=jdbc:mysql://macys-jagger1.vm.griddynamics.net:3306/jaggerdb
+    chassis.storage.rdb.client.url=jdbc:mysql://test-jagger1.vm.griddynamics.net:3306/jaggerdb
     chassis.storage.rdb.username=******
     chassis.storage.rdb.password=******
     chassis.storage.hibernate.dialect=org.hibernate.dialect.MySQL5Dialect
