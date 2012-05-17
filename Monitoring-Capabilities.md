@@ -39,7 +39,8 @@ Sigar doesn't need any configuration. It analyzes whole localhost resources (irr
 
 1. To enable *SUT* monitoring via *JMX* set `jmx.enabled=true` and add opened port (ports) to `jmx.ports` in `agent.properties` file.
 1. To open *JMX* port during *SUT* start add properties to application server start script:
-        -Dcom.sun.management.jmxremote.port=9870 -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.authenticate=false
+
+   -Dcom.sun.management.jmxremote.port=9870 -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.authenticate=false
 
 Monitoring agent start
 Monitoring agent could be launched using maven:
