@@ -82,7 +82,6 @@ Here is a sample composite configuration:
                 ...            
             </bean>
         </property>
- 
         <property name="attendant">
             <list>
                 <bean class="com.griddynamics.jagger.monitoring.MonitoringTask">
@@ -90,7 +89,6 @@ Here is a sample composite configuration:
                     <property name="terminationStrategy">
                         <bean class="com.griddynamics.jagger.monitoring.InfiniteDuration"/>
                     </property>
-                     
                 </bean>
             </list>
         </property>
