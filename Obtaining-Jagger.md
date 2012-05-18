@@ -4,7 +4,7 @@
 Jagger is distributed as a zip archive that contains Jagger binaries, configuration, and all the dependencies. Distribution .zip could be retrieved from [GitHub](https://github.com/griddynamics/jagger/downloads). 
 
 ## Available distributions:
-**TODO!**
+* [Jagger distribution 1.1.0](https://github.com/downloads/griddynamics/jagger/jagger-distribution-1.1.0-full.zip)
 
 ## Building from Sources
 If you are going to customize or extend Jagger beyond standard configuration tweaks you should deal with its sources. It's easy to checkout and build the project:
