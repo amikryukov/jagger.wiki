@@ -13,35 +13,35 @@ Example of workload task that creates workload on [[http://google.com]] server i
         <property name="name" value="google-home-page-workload"/>
         <property name="version" value="1"/>
         <property name="scenarioFactory">
-	    <bean class="com.griddynamics.jagger.invoker.QueryPoolScenarioFactory">
-		<property name="loadBalancer">
+            <bean class="com.griddynamics.jagger.invoker.QueryPoolScenarioFactory">
+	        <property name="loadBalancer">
 		    <bean class="com.griddynamics.jagger.invoker.SimpleLoadBalancer">
 		        <constructor-arg index="0">
 		             <value type="com.griddynamics.jagger.util.Nothing">INSTANCE</value>
-			</constructor>
+		        </constructor>
 		        <constructor-arg index="1" value="http://google.com" />
-		    </bean>
-	        </property>
-	        <property name="invokerClass" value="com.griddynamics.jagger.invoker.http.HttpVisitorInvoker"/>
-	    </bean>
-	</property>
+                    </bean>
+                </property>
+                <property name="invokerClass" value="com.griddynamics.jagger.invoker.http.HttpVisitorInvoker"/>
+            </bean>
+        </property>
         <property name="collectors">
             <list>
-		 <ref bean="durationCollector"/>
-	         <ref bean="informationCollector"/>
-	    </list>
-	</property>
-	<property name="clockConfiguration">
-	    <bean class="com.griddynamics.jagger.engine.e1.scenario.VirtualUsersClockConfiguration">
-	        <property name="tickInterval" value="1000"/>
-	        <property name="users" value="50"/>
-	    </bean>
-	</property>
-	<property name="terminateStrategyConfiguration">
-    	    <bean class="com.griddynamics.jagger.engine.e1.scenario.TerminateByDuration">
+                <ref bean="durationCollector"/>
+                <ref bean="informationCollector"/>
+            </list>
+        </property>
+        <property name="clockConfiguration">
+            <bean class="com.griddynamics.jagger.engine.e1.scenario.VirtualUsersClockConfiguration">
+                <property name="tickInterval" value="1000"/>
+                <property name="users" value="50"/>
+            </bean>
+        </property>
+        <property name="terminateStrategyConfiguration">
+            <bean class="com.griddynamics.jagger.engine.e1.scenario.TerminateByDuration">
                 <property name="seconds" value="30"/>
             </bean>
-	</property>
+        </property>
     </bean>
 ```
 
