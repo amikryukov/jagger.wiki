@@ -7,20 +7,16 @@ All specified could be be configured with corresponding properties.
 The main configuration Jagger's file is `default.environment.properties` . 
 It contains properties for managing:
 
-<ul>
-<li>roles with that Jagger instance could be launched (<b>MASTER</b>, <b>KERNEL</b>, <b>RDB_SERVER</b>, <b>REPORTER</b>, <b>COORDINATION_SERVER</b> and so on).
-<p><ul>
-<li><b>MASTER</b> is a node that distributes tests execution between <b>KERNEL</b>s, decides when workload should be stopped, gathers hi-level statistics.. Could exist only one instance within configuration.</li>
-<li><b>KERNEL</b> is a node that creates workload on a tested system. In the distributed mode any count of <b>KERNEL</b>s could be present.</li>
-<li><b>COORDINATION_SERVER</b> is a node that used for communication purpose between <b>MASTER</b>, <b>KERNEL</b>s, monitoring agents. Could exist only one instance within configuration.</li>
-<li><b>RDB_SERVER</b> is a node that responsible for storing aggregated data and execution summary. Currently MySQL and H2 could be used. Could exist only one instance within configuration.</li>
-<li><b>REPORTER</b> is a node that responsible for reports building. Could be used for building reports on existing in DBMS data. Could exist only one instance within configuration.</li>
-</ul></p>
-</li>
-<li>DBMS settings.</li>
-<li>settings for coordinator server.</li>
-<li>settings for file system storage.</li>
-</ul>
+* roles with that Jagger instance could be launched (**MASTER**, **KERNEL**, **RDB_SERVER**, **REPORTER**, **COORDINATION_SERVER** and so on).
+  * **MASTER** is a node that distributes tests execution between **KERNEL**s, decides when workload should be stopped, gathers hi-level statistics.. Could exist only one instance within configuration.
+  * **KERNEL** is a node that creates workload on a tested system. In the distributed mode any count of  **KERNEL**s could be present.
+  * **COORDINATION_SERVER** is a node that used for communication purpose between **MASTER**, **KERNEL**s, monitoring agents. Could exist only one instance within configuration.
+  * **RDB_SERVER** is a node that responsible for storing aggregated data and execution summary. Currently MySQL and H2 could be used. Could exist only one instance within configuration.
+  * **REPORTER** is a node that responsible for reports building. Could be used for building reports on existing in DBMS data. Could exist only one instance within configuration.
+* DBMS settings.
+* settings for coordinator server.
+* settings for file system storage.
+
 Every property from `default.environment.properties` could be overridden in profile or from a command line during system start.
 
 ## Jagger Profiles
