@@ -10,3 +10,5 @@ Two types of tables are present in schema.
   * ProfilingSuT, MonitoringStatistics - monitoring summary.
   * Session, SessionData - session summary.
   * ValidationResultEntity - validation results summary.
+
+**TODO: ER Diagram ? **
