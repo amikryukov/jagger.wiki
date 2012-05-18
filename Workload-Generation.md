@@ -15,11 +15,11 @@ Example of workload task that creates workload on [[http://google.com]] server i
         <property name="scenarioFactory">
             <bean class="com.griddynamics.jagger.invoker.QueryPoolScenarioFactory">
                 <property name="loadBalancer">
-		    <bean class="com.griddynamics.jagger.invoker.SimpleLoadBalancer">
-		        <constructor-arg index="0">
-		             <value type="com.griddynamics.jagger.util.Nothing">INSTANCE</value>
-		        </constructor>
-		        <constructor-arg index="1" value="http://google.com" />
+                    <bean class="com.griddynamics.jagger.invoker.SimpleLoadBalancer">
+                        <constructor-arg index="0">
+                            <value type="com.griddynamics.jagger.util.Nothing">INSTANCE</value>
+                        </constructor>
+                        <constructor-arg index="1" value="http://google.com" />
                     </bean>
                 </property>
                 <property name="invokerClass" value="com.griddynamics.jagger.invoker.http.HttpVisitorInvoker"/>
