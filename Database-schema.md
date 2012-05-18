@@ -11,4 +11,4 @@ Two types of tables are present in schema.
   * Session, SessionData - session summary.
   * ValidationResultEntity - validation results summary.
 
-**TODO: ER Diagram ? **
+ **TODO: ER Diagram ?**
