@@ -9,17 +9,15 @@ One of the tasks shipped with Jagger out of the box is a workload task. Workload
 Example of workload task that creates workload on [[http://google.com]] server is listed below:
 
 ```xml
-<bean id="googleHomePageWorkload" class="com.griddynamics.jagger.engine.e1.scenario.WorkloadTask">
+    <bean id="googleHomePageWorkload" class="com.griddynamics.jagger.engine.e1.scenario.WorkloadTask">
         <property name="name" value="google-home-page-workload"/>
         <property name="version" value="1"/>
         <property name="scenarioFactory">
 	    <bean class="com.griddynamics.jagger.invoker.QueryPoolScenarioFactory">
-
 		<property name="loadBalancer">
 		    <bean class="com.griddynamics.jagger.invoker.SimpleLoadBalancer">
-
 		        <constructor-arg index="0">
-				<value type="com.griddynamics.jagger.util.Nothing">INSTANCE</value>
+		             <value type="com.griddynamics.jagger.util.Nothing">INSTANCE</value>
 			</constructor>
 		        <constructor-arg index="1" value="http://google.com" />
 		    </bean>
@@ -29,20 +27,20 @@ Example of workload task that creates workload on [[http://google.com]] server i
 	</property>
         <property name="collectors">
             <list>
-			<ref bean="durationCollector"/>
-	                <ref bean="informationCollector"/>
+		 <ref bean="durationCollector"/>
+	         <ref bean="informationCollector"/>
 	    </list>
 	</property>
 	<property name="clockConfiguration">
-		<bean class="com.griddynamics.jagger.engine.e1.scenario.VirtualUsersClockConfiguration">
-	        	<property name="tickInterval" value="1000"/>
-			<property name="users" value="50"/>
-	            </bean>
+	    <bean class="com.griddynamics.jagger.engine.e1.scenario.VirtualUsersClockConfiguration">
+	        <property name="tickInterval" value="1000"/>
+	        <property name="users" value="50"/>
+	    </bean>
 	</property>
 	<property name="terminateStrategyConfiguration">
-    		<bean class="com.griddynamics.jagger.engine.e1.scenario.TerminateByDuration">
-        		<property name="seconds" value="30"/>
-                </bean>
+    	    <bean class="com.griddynamics.jagger.engine.e1.scenario.TerminateByDuration">
+                <property name="seconds" value="30"/>
+            </bean>
 	</property>
     </bean>
 ```
@@ -118,8 +116,7 @@ Workload tasks allows to configure termination strategy. Termination strategy de
     <bean id="searchProductScenario" class="com.griddynamics.jagger.invoker.QueryPoolScenarioFactory">
         <property name="loadBalancer">
             <bean class="com.griddynamics.jagger.invoker.RoundRobinLoadBalancer">
- 
-                <constructor-arg>
+                 <constructor-arg>
                     <bean class="com.griddynamics.jagger.demo.macys.SearchProductsQueryPool">
                     </bean>
                 </constructor-arg>
