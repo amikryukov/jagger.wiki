@@ -21,8 +21,8 @@ Example of workload task that creates workload on [[http://google.com]] server i
 			</constructor>
 		        <constructor-arg index="1" value="http://google.com" />
 		    </bean>
-		</property>
-		<property name="invokerClass" value="com.griddynamics.jagger.invoker.http.HttpVisitorInvoker"/>
+	        </property>
+	        <property name="invokerClass" value="com.griddynamics.jagger.invoker.http.HttpVisitorInvoker"/>
 	    </bean>
 	</property>
         <property name="collectors">
