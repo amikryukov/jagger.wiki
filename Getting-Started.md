@@ -11,18 +11,20 @@ File `jagger-distribution-$VERSION$-full.zip` contains:
 *  shell scripts for launching.
 
 ## Unpack the distribution
-
+    ```bash
     cd JAGGER_HOME    
     unzip jagger-distribution-$VERSION$-full.zip
-
+    ```
 Steps for running Jagger in the local mode with configuration for Google requesting with pool of queries are specified below.
 
 * Edit `JAGGER_HOME/configuration/master/session.properties`
 * Change `chassis.master.session.configuration.bean.name` value to `testHttpTargetConfiguration`
 * Run Jagger 
-
-<pre><code>./start.sh profiles/local/environment.properties</code></pre>
+```bash
+./start.sh profiles/local/environment.properties
+```
 or 
-<pre><code>java -Xmx2G -Xms2G -classpath "modules/chassis/*;modules/diagnostics/*;lib/*;configuration/boot/" -Dlog4j.configuration=jagger.log4j.properties com.griddynamics.jagger.JaggerLauncher profiles/local/environment.properties</code></pre>
-
+```bash
+java -Xmx2G -Xms2G -classpath "modules/chassis/*;modules/diagnostics/*;lib/*;configuration/boot/" -Dlog4j.configuration=jagger.log4j.properties com.griddynamics.jagger.JaggerLauncher profiles/local/environment.properties
+```
 After execution finished `report.pdf` is available in the current directory.
