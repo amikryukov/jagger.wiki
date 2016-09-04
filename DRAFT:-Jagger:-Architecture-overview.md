@@ -13,3 +13,4 @@ In this document I would like to underline main architecture concepts used in Ja
 * Configuration
  * Legacy, pure spring configuration 
  * Custom spring configuration
+* CI
