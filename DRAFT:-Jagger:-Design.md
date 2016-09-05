@@ -1,7 +1,7 @@
 ## Content
 * Structure
-* Nodes communication
 * Test flow
+* Nodes communication
 * Data processing flow
 * Monitoring collecting
 
@@ -21,4 +21,10 @@ Jagger consists of 3 main components:
   * Create workload on the system under test(SUT).
 * **Agent**
   * Collect system metrics on the system under test.
+
+## Test flow
+
+![main test flow](http://gdurl.com/XRak)
+
+
 
