@@ -1,9 +1,19 @@
 ## Content
+
 * Structure
 * Test flow
+
+==============
 * Nodes communication
 * Data processing flow
 * Monitoring
+* Reporting
+  * DB
+  * webui
+* Configuration
+  * Legacy, pure spring configuration
+  * Custom spring configuration
+* CI
 
 ## Structure
 
