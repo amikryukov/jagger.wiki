@@ -25,6 +25,8 @@ In order to start Jagger in distributed mode two set of properties should be cre
 Below you can find Simple configuration to start Jagger in Distributed mode.
 You can start Master, Kernel nodes in any order.
 
+To start Kernel or Master simply follow the steps from the [Getting Started guide](https://github.com/griddynamics/jagger/wiki/Getting-Started#2-step---launch-test-suite) with appropriate set of properties.
+
 Monitoring capabilities are not present in the document in purpose of simplification and can be found on separate page. [Monitoring Capabilities](http://griddynamics.github.io/jagger/doc/MonitoringMain.html)
 
 ###**KERNEL** Configuration
