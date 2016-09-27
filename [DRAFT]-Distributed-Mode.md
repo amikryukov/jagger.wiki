@@ -17,19 +17,20 @@ Communication between **MASTER** and **KERNEL**s comes through **COORDINATION_SE
 
 **MASTER** doesn't have information about **KERNEL**s that will do workload before its start. **KERNEL** has an address of **COORDINATION_SERVER** (`chassis.coordinator.zookeeper.endpoint`) in it's config and registers on **COORDINATION_SERVER** after start. **MASTER** gets list of available **KERNEL**s from **COORDINATION_SERVER** and distributes tasks for execution among registered **KERNEL**s after start. Report with execution results available on **MASTER** after execution finished.
 
+## Run Jagger in Distributed Mode
+
+In order to start Jagger in distributed mode two set of properties should exist. Properties for Master node, and properties for Kernel nodes.
+
 ###**KERNEL** Configuration
 
-Typical `environment.properties` file for **KERNEL** role:
+Simple `environment.properties` file for **KERNEL** role:
 
-    chassis.roles=KERNEL
-    chassis.coordinator.zookeeper.endpoint=test-jagger1.vm.griddynamics.net:2181
-    chassis.workspace=./jaggerworkspace
-    chassis.storage.fs.default.name=hdfs://test-jagger1.vm.griddynamics.net/
-    chassis.storage.rdb.client.driver=com.mysql.jdbc.Driver
-    chassis.storage.rdb.client.url=jdbc:mysql://test-jagger1.vm.griddynamics.net:3306/jaggerdb
-    chassis.storage.rdb.username=******
-    chassis.storage.rdb.password=******
-    chassis.storage.hibernate.dialect=org.hibernate.dialect.MySQL5Dialect
+    # role
+    **chassis.roles=KERNEL**
+    # coordinator access point
+    **chassis.coordinator.zookeeper.endpoint=test-jagger1.vm.griddynamics.net:2181**
+    # base dirrectory for hdfs data used to store raw invocation results.
+    **chassis.workspace=./jaggerworkspace**
 
 ###**KERNEL** Life cycle
 
