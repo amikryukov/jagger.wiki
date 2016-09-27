@@ -30,4 +30,25 @@ Typical `environment.properties` file for **KERNEL** role:
     chassis.storage.rdb.username=******
     chassis.storage.rdb.password=******
     chassis.storage.hibernate.dialect=org.hibernate.dialect.MySQL5Dialect
+
+###**MASTER** Configuration
+
+Typical `environment.properties` file for **MASTER** role:
+
+    chassis.roles=MASTER,COORDINATION_SERVER,HTTP_COORDINATION_SERVER
+    chassis.master.session.configuration.bean.name=testConfiguration
+    chassis.coordinator.zookeeper.endpoint=test-jagger1.vm.griddynamics.net:2181
+    chassis.workspace=./jaggerworkspace
+    chassis.storage.fs.default.name=hdfs://test-jagger1.vm.griddynamics.net/
+    chassis.storage.rdb.client.driver=com.mysql.jdbc.Driver
+    chassis.storage.rdb.client.url=jdbc:mysql://test-jagger1.vm.griddynamics.net:3306/jaggerdb
+    chassis.storage.rdb.username=******
+    chassis.storage.rdb.password=******
+    chassis.storage.hibernate.dialect=org.hibernate.dialect.MySQL5Dialect
+    chassis.conditions.monitoring.enable=true
+    chassis.conditions.min.agents.count=2
+    chassis.conditions.min.kernels.count=2
+    
+Make your own profiles, and launch Jagger with it.
+> [more about configuration properties](http://griddynamics.github.io/jagger/doc/group__Main__Properties__group.html)
     
