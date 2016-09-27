@@ -36,6 +36,8 @@ Typical `environment.properties` file for **KERNEL** role:
 #### Registration
 ![Kernel life cycle - registration](http://gdurl.com/OqDZ)
 
+#### Test Execution
+
 
 ###**MASTER** Configuration
 
