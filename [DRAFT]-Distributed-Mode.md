@@ -1,5 +1,3 @@
-
-
 link to the source: https://github.com/griddynamics/jagger/wiki/Jagger-Deployment#distributed-mode
 
 
@@ -70,12 +68,12 @@ Simple `environment.properties` file for **MASTER** role:
 ![Kernel life cycle - registration](http://gdurl.com/OqDZ)
 
 #### Test Execution
-
-
+// todo
 
 
 ###**MASTER** Life cycle
-    
+// todo
+
 Make your own profiles, and launch Jagger with it.
 > [more about configuration properties](http://griddynamics.github.io/jagger/doc/group__Main__Properties__group.html)
     
