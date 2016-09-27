@@ -3,7 +3,7 @@
 link to the source: https://github.com/griddynamics/jagger/wiki/Jagger-Deployment#distributed-mode
 
 
-###Distributed Mode
+##Distributed Mode
 
 For extensive workload creation Jagger could be launched on multiple servers.
 
@@ -31,6 +31,9 @@ Typical `environment.properties` file for **KERNEL** role:
     chassis.storage.rdb.password=******
     chassis.storage.hibernate.dialect=org.hibernate.dialect.MySQL5Dialect
 
+###**KERNEL** Life cycle
+
+
 ###**MASTER** Configuration
 
 Typical `environment.properties` file for **MASTER** role:
@@ -48,6 +51,8 @@ Typical `environment.properties` file for **MASTER** role:
     chassis.conditions.monitoring.enable=true
     chassis.conditions.min.agents.count=2
     chassis.conditions.min.kernels.count=2
+
+###**MASTER** Life cycle
     
 Make your own profiles, and launch Jagger with it.
 > [more about configuration properties](http://griddynamics.github.io/jagger/doc/group__Main__Properties__group.html)
