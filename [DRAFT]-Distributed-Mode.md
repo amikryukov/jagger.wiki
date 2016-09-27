@@ -35,8 +35,9 @@ Simple `environment.properties` file for **KERNEL** role:
     chassis.roles=KERNEL
     # coordinator access point
     chassis.coordinator.zookeeper.endpoint=test-jagger1.vm.griddynamics.net:2181
-    # base dirrectory for hdfs data used to store raw invocation results.
+    # hdfs properties.
     chassis.workspace=./jaggerworkspace
+    chassis.storage.fs.default.name=hdfs://test-jagger1.vm.griddynamics.net/
 
 
 ###**MASTER** Configuration
@@ -49,9 +50,8 @@ Simple `environment.properties` file for **MASTER** role:
     chassis.master.session.configuration.bean.name=testConfiguration
     # coordinator access point
     chassis.coordinator.zookeeper.endpoint=test-jagger1.vm.griddynamics.net:2181
-    # base dirrectory for hdfs data used to store raw invocation results.
+    # hdfs properties.
     chassis.workspace=./jaggerworkspace
-    # hadoop fs.default.name
     chassis.storage.fs.default.name=hdfs://test-jagger1.vm.griddynamics.net/
     # data base properties
     chassis.storage.rdb.client.driver=com.mysql.jdbc.Driver
