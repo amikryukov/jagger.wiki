@@ -10,7 +10,7 @@ For extensive workload creation Jagger could be launched on multiple servers.
 Next roles are needed for distributed mode:
 
 * one instance with **MASTER** role
-* one instance with **COORDINATION_SERVER** role usually the same node as **MASTER**
+* one instance with **COORDINATION_SERVER** role usually on the same node as **MASTER**
 * one or more instances with **KERNEL** role
 
 Communication between **MASTER** and **KERNEL**s comes through **COORDINATION_SERVER**. 
