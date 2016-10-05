@@ -68,8 +68,9 @@ Simple `environment.properties` file for **MASTER** role:
 ![Kernel life cycle - registration](http://gdurl.com/OqDZ)
 
 #### Test Execution
-// todo
+![Kernel life cycle - test execution](http://gdurl.com/GCDa)
 
+#### Monitoring
 
 ###**MASTER** Life cycle
 // todo
