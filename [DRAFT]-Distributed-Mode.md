@@ -1,6 +1,3 @@
-link to the source: https://github.com/griddynamics/jagger/wiki/Jagger-Deployment#distributed-mode
-
-
 ##Distributed Mode
 
 For extensive workload creation Jagger could be launched on multiple servers.
@@ -77,4 +74,6 @@ Simple `environment.properties` file for **MASTER** role:
 
 Make your own profiles, and launch Jagger with it.
 > [more about configuration properties](http://griddynamics.github.io/jagger/doc/group__Main__Properties__group.html)
+
+link to the initial page: https://github.com/griddynamics/jagger/wiki/Jagger-Deployment#distributed-mode
     
